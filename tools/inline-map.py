@@ -1,4 +1,4 @@
-"""Injects the map SVG (from tools/map.json) into index.html between the MAP markers.
+"""Injects the map SVG (from tools/map.json) into public/index.html between the MAP markers.
 Run: python3 tools/inline-map.py
 """
 import json, re, pathlib
@@ -30,7 +30,7 @@ for k, (x, y) in m["pins"].items():
 parts.append("</g>")
 svg = "\n".join(parts)
 
-html_path = root / "index.html"
+html_path = root / "public" / "index.html"
 html = html_path.read_text()
 new = re.sub(r"<!--MAP:START-->.*?<!--MAP:END-->", lambda _: f"<!--MAP:START-->\n{svg}\n<!--MAP:END-->", html, flags=re.S)
 html_path.write_text(new)
